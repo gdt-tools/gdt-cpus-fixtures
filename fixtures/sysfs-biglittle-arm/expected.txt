@@ -1,5 +1,5 @@
 # Synthetic 3-tier ARM big.LITTLE: no core_type, no SMT, no L3 — kinds come
-# from the presence-tracked capacity thresholds (>=3/4 max = P, >=2/5 = E,
+# from the presence-tracked capacity thresholds (>=3/4 max = P, >=1/3 = E,
 # below = LP-E): 4x cap 1024 -> P, 4x cap 462 -> E, 2x cap 200 -> LP-E.
 lp_count=10
 core_count=10

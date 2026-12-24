@@ -3,7 +3,7 @@
 # THE real 3-tier capacity machine: no core_type files, kinds come purely from
 # cpu_capacity — and the real DTS values are spicy: the A720s span FOUR
 # capacities (1024 prime, 984/905/866 per mid-cluster binning), all >= 3/4 max
-# => all Performance; the A520s sit at 279 (27% of max), BELOW the 2/5
+# => all Performance; the A520s sit at 279 (27% of max), BELOW the 1/3
 # efficiency floor => LpEfficiency. Result: an EMPTY Efficiency tier (P=8,
 # E=0, LP-E=4) — honest for this chip, and exactly the kind of outcome
 # synthetic thresholds-tuned trees never produce.

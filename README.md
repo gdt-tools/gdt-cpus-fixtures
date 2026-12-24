@@ -20,10 +20,14 @@ fixtures/
                          L3 domains of different sizes in one package
   sysfs-biglittle-arm/   ARM big.LITTLE, capacity-threshold kinds
   sysfs-cix-p1/          Cix CP8180, three capacity tiers, empty Efficiency tier
+  sysfs-core-ultra-255h/ TRANSCRIBED Arrow Lake-H, 6P + 8E + 2LP-E: the
+                         cpu_lowpower list, and E-cores whose cpu_capacity alone
+                         reads as Performance
   sysfs-epyc-7302p-nps1/ EPYC 7302P, eight 2-core L3 domains under one NUMA node
-  sysfs-hybrid-x86/      SYNTHETIC Intel hybrid, core_type chain (real Intel
-                         hybrid kernels publish no core_type; see i7-12700h)
-  sysfs-i7-12700h/       6P + 8E Alder Lake, no core_type, flat cpu_capacity
+  sysfs-hybrid-x86/      SYNTHETIC Intel hybrid with SMT: kinds from the hybrid
+                         PMU lists, flat cpu_capacity
+  sysfs-i7-12700h/       6P + 8E Alder Lake with SMT, flat cpu_capacity: kinds
+                         from the hybrid PMU lists
   sysfs-i7-6700/         4-core Skylake, monolithic L3
   sysfs-i7-6700-lxc/     the same chip under a cpuset-limited LXC: sparse online
                          set, cache lists still naming offline siblings

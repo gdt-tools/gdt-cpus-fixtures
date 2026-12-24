@@ -1,5 +1,7 @@
-# Synthetic Alder-Lake-ish hybrid: 4 P-cores (SMT, core_type) + 8 E-cores in
-# two L2 clusters; one shared 25 MiB L3. core_type takes priority over capacity.
+# Synthetic Alder-Lake-ish hybrid: 4 P-cores (SMT) + 8 E-cores in two L2
+# clusters; one shared 25 MiB L3. The kinds come from the hybrid PMU lists
+# (devices/cpu_core/cpus, devices/cpu_atom/cpus) and from nothing else: the
+# capacity is flat, as the kernel leaves it on a hybrid with SMT.
 lp_count=16
 core_count=12
 socket_count=1
@@ -26,7 +28,7 @@ lp.8.kind=efficiency
 lp.8.smt_index=0
 lp.15.kind=efficiency
 lp.0.perf_hint=1024
-lp.8.perf_hint=600
+lp.8.perf_hint=1024
 
 # L2 cache domains
 l2_domain_count=6

@@ -36,8 +36,13 @@ sysctl-*
 
 The Linux fixture tree replays the sysfs input set for topology, cache, NUMA
 and core-classification detection. Files are copied only when they exist on the
-source host, so absence is itself fixture data: a tree without `core_type` is a
-machine that does not publish it.
+source host, so absence is itself fixture data: a tree without `cpu_capacity` is
+a machine that does not publish it.
+
+A tree that was not copied from a machine says so at the top of its
+`expected.txt`: SYNTHETIC when it was written for a test, TRANSCRIBED when its
+values come from a published report, which the file names. A transcribed tree
+holds only what the report states.
 
 Every captured file must be stable across recaptures. Live counters
 (`acpi_cppc/feedback_ctrs`, `acpi_cppc/wraparound_time`), current-state files
@@ -55,7 +60,6 @@ Per logical processor, topology and capacity:
 ```text
 sys/devices/system/cpu/cpu<N>/topology/physical_package_id
 sys/devices/system/cpu/cpu<N>/topology/core_id
-sys/devices/system/cpu/cpu<N>/topology/core_type
 sys/devices/system/cpu/cpu<N>/topology/thread_siblings_list
 sys/devices/system/cpu/cpu<N>/topology/core_cpus_list
 sys/devices/system/cpu/cpu<N>/cpu_capacity
@@ -120,6 +124,8 @@ The kernel reads each CPU's type from CPUID but publishes it outside debugfs
 only through these PMUs. They exist on Intel hybrid parts whether or not SMT is
 on, while intel_pstate sets a non-uniform `cpu_capacity` only when SMT is not
 possible, so an Intel hybrid with SMT has flat capacities and these lists.
+`cpu_lowpower` exists on Arrow Lake-H alone; the LP-E cores of other parts are
+in `cpu_atom`.
 
 Kernel release:
 
