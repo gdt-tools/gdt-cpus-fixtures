@@ -1,0 +1,50 @@
+# Apple M5 Pro - 1 socket, 6 Super + 12 Performance cores and no Efficiency
+# level at all.
+#
+# TRANSCRIBED, not recorded: the values come from the sysctl output in
+# https://www.spec.org/cpu2026/results/res2026q2/cpu2026-20260422-00245.html
+# The integer widths follow the recorded M3 Max and the level count is the number
+# of levels shown.
+#
+# Both levels are Performance, so the machine is homogeneous by kind and only
+# perf_hint tells its Super cores apart. An M5 Max has the same levels.
+lp_count=18
+core_count=18
+socket_count=1
+numa_node_count=1
+kind.performance=18
+kind.efficiency=0
+kind.lp_efficiency=0
+l3_domain_count=0
+l1d.performance.size_bytes=131072
+l1d.performance.line_bytes=128
+l1i.performance.size_bytes=196608
+l2.performance.size_bytes=16777216
+l2.performance.shared_by=6
+lp.0.core=0
+lp.0.kind=performance
+lp.0.perf_hint=2
+lp.5.core=5
+lp.5.kind=performance
+lp.5.perf_hint=2
+lp.6.core=6
+lp.6.kind=performance
+lp.6.perf_hint=1
+lp.17.core=17
+lp.17.kind=performance
+lp.17.perf_hint=1
+
+# L2 cache domains
+l2_domain_count=3
+l2_domain.0.size_bytes=16777216
+l2_domain.0.core_count=6
+l2_domain.0.l3_domain=none
+l2_domain.0.lps=0-5
+l2_domain.1.size_bytes=8388608
+l2_domain.1.core_count=6
+l2_domain.1.l3_domain=none
+l2_domain.1.lps=6-11
+l2_domain.2.size_bytes=8388608
+l2_domain.2.core_count=6
+l2_domain.2.l3_domain=none
+l2_domain.2.lps=12-17

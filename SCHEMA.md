@@ -169,6 +169,11 @@ s   printable string value
 The integer width is part of the fixture. Darwin reports mixed-width keys, and
 assuming one integer width can corrupt cache/topology reads.
 
+The recorder keeps every `hw` and `machdep.cpu` key it can print, so a key that a
+machine lacks is absent. `hw.perflevel<N>.sharesl2`, a bitmap of the other levels
+that share level N's L2, exists only where two levels do (macOS 27, Apple M6).
+A TRANSCRIBED dump follows the same rule as a transcribed tree.
+
 ## expected.txt
 
 `expected.txt` is line-oriented:

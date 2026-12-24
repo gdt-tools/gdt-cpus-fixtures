@@ -40,7 +40,13 @@ fixtures/
   sysfs-tr-7970x-nps4/   Threadripper 7970X, four NUMA nodes aligned with four L3
                          domains but numbered out of order
   sysfs-wsl2/            WSL2 on a 5950X, virtualized L3
+  sysctl-m1/             Apple M1, 4P + 4E
   sysctl-m3-max/         Apple M3 Max, perflevel-derived L2 domains
+  sysctl-m5/             TRANSCRIBED Apple M5, 4 Super + 6 Efficiency
+  sysctl-m5-pro/         TRANSCRIBED Apple M5 Pro, 6 Super + 12 Performance and
+                         no Efficiency level
+  sysctl-m6/             TRANSCRIBED Apple M6, three levels, the upper two
+                         sharing one L2
 tools/
   record_fixture.sh
   record_sysctl_fixture.sh
